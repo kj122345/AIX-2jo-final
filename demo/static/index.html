@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>찾아핑 · 불법광고 탐지</title>
+<link rel="icon" type="image/png" href="/static/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- 접속 비밀번호 -->
+<div id="gate" class="gate hidden">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <img src="/static/logo.png" alt="" class="gate-logo">
+    <h1>찾아핑</h1>
+    <p>불법광고 탐지 시연 서버입니다. 안내받은 접속 비밀번호를 입력하세요.</p>
+    <input type="password" id="gatePw" placeholder="접속 비밀번호" required>
+    <button class="btn primary block" type="submit">접속</button>
+    <div class="gate-err" id="gateErr"></div>
+  </form>
+</div>
+
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <img src="/static/logo.png" alt="찾아핑 로고">
+      <div><b>찾아핑</b><span>불법광고 탐지 콘솔</span></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">분석</div>
+      <button class="nav-item on" data-view="auto"><span data-icon="stack"></span>통합 분석</button>
+      <button class="nav-item" data-view="text"><span data-icon="text"></span>텍스트</button>
+      <button class="nav-item" data-view="image"><span data-icon="image"></span>이미지</button>
+      <button class="nav-item" data-view="site"><span data-icon="globe"></span>웹사이트</button>
+      <div class="nav-label">관리</div>
+      <button class="nav-item" data-view="history"><span data-icon="clock"></span>분석 기록<em class="nav-count" id="navCount">0</em></button>
+    </nav>
+    <div class="side-foot">
+      <div class="sys-h">엔진 상태</div>
+      <div class="sys" id="sysModel"><i></i><span>글·이미지 모델</span><em>확인 중</em></div>
+      <div class="sys" id="sysSite"><i></i><span>웹사이트 검사기</span><em>확인 중</em></div>
+      <div class="sys" id="sysM3"><i></i><span>Claude 재확인</span><em>확인 중</em></div>
+      <div class="foot-meta">AI+X 2조 · 팀 광철이</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ 통합 분석 ============ -->
+    <section class="view on" id="v-auto">
+      <header class="page-h">
+        <div class="eyebrow">분석</div>
+        <h1>통합 분석</h1>
+        <p>글, 이미지, 웹사이트 주소를 한 번에 넣으면 종류를 알아서 나눠 각각에 맞는 모델로 검사합니다.</p>
+      </header>
+
+      <div class="composer" id="composer">
+        <textarea id="cText" rows="5" spellcheck="false" placeholder="검사할 글이나 웹사이트 주소를 붙여 넣으세요. 빈 줄로 나누면 각각 따로 검사합니다.&#10;이미지는 이 칸에 끌어다 놓거나 Ctrl+V 로 붙여 넣으세요."></textarea>
+        <div class="att" id="cAtt"></div>
+        <div class="composer-bar">
+          <label class="btn ghost sm"><span data-icon="clip"></span>이미지 첨부<input type="file" id="cFile" accept="image/*" multiple hidden></label>
+          <button class="btn ghost sm" id="cSample" type="button">예시 채우기</button>
+          <div class="detect" id="cDetect"><span class="muted">자동 분류 결과가 여기에 표시됩니다</span></div>
+          <button class="btn primary" id="cRun" type="button" disabled>분석 시작<kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+        </div>
+        <div class="drop-veil"><span data-icon="image"></span>놓으면 이미지로 추가합니다</div>
+      </div>
+      <div class="opts-row">
+        <label class="switch"><input type="checkbox" class="js-m3" checked><span></span>점수가 애매한 이미지는 Claude 로 한 번 더 확인</label>
+        <label class="inline-sel">웹사이트 검사 상한
+          <select class="js-minutes"><option value="2">2분</option><option value="5" selected>5분</option></select>
+        </label>
+      </div>
+
+      <div class="panel">
+        <div class="panel-h"><h2>분석 결과</h2><div class="panel-tools" id="aSummary"></div></div>
+        <div id="aTable"></div>
+      </div>
+    </section>
+
+    <!-- ============ 텍스트 ============ -->
+    <section class="view" id="v-text">
+      <header class="page-h">
+        <div class="eyebrow">분석</div>
+        <h1>텍스트 검사</h1>
+        <p>문자, 게시글, 댓글처럼 글로 된 광고를 판정합니다. 글 모델 세 개가 각각 점수를 내고, 평가셋 성능이 가장 높은 모델이 최종 판정을 냅니다.</p>
+      </header>
+      <div class="panel form">
+        <textarea id="tText" rows="7" maxlength="5000" spellcheck="false" placeholder="검사할 글을 붙여 넣으세요"></textarea>
+        <div class="form-bar">
+          <div class="examples"><span class="muted">예시</span><button class="chip" data-ex="ad" type="button">도박 홍보 글</button><button class="chip" data-ex="notice" type="button">기관 안내문</button></div>
+          <span class="count" id="tCount">0 / 5,000자</span>
+          <button class="btn primary" id="tRun" type="button" disabled>검사</button>
+        </div>
+      </div>
+      <div id="tOut"></div>
+    </section>
+
+    <!-- ============ 이미지 ============ -->
+    <section class="view" id="v-image">
+      <header class="page-h">
+        <div class="eyebrow">분석</div>
+        <h1>이미지 검사</h1>
+        <p>배너, 포스터, 화면 캡처 속 광고를 판정합니다. 이미지 속 글을 읽은 뒤 글과 그림을 함께 보는 모델이 판정하고, 점수가 애매하면 Claude 비전에 한 번 더 묻습니다.</p>
+      </header>
+      <div class="panel form">
+        <label class="dropzone" id="iDrop">
+          <input type="file" id="iFile" accept="image/*" hidden>
+          <span class="dz-ic" data-icon="upload"></span>
+          <b>이미지를 끌어다 놓거나 눌러서 고르세요</b>
+          <span class="muted">PNG · JPG · WEBP · GIF(첫 장) · 10MB 이하</span>
+        </label>
+        <div class="form-bar">
+          <label class="switch"><input type="checkbox" class="js-m3" checked><span></span>점수가 애매하면 Claude 로 한 번 더 확인</label>
+          <span class="muted small" id="m3note"></span>
+        </div>
+        <div class="samples" id="samples"></div>
+      </div>
+      <div id="iOut"></div>
+    </section>
+
+    <!-- ============ 웹사이트 ============ -->
+    <section class="view" id="v-site">
+      <header class="page-h">
+        <div class="eyebrow">분석</div>
+        <h1>웹사이트 검사</h1>
+        <p>주소 하나를 넣으면 하위 페이지까지 열어 보며, 화면에서 숨기거나 글자를 바꿔 쓴 광고 글을 찾습니다.</p>
+      </header>
+      <div class="panel form">
+        <div class="url-row">
+          <div class="url-in"><span data-icon="globe"></span><input id="sUrl" type="text" spellcheck="false" placeholder="https://검사할.사이트.주소/"></div>
+          <select class="js-minutes" title="최대 검사 시간"><option value="2">최대 2분</option><option value="5" selected>최대 5분</option></select>
+          <button class="btn primary" id="sRun" type="button">검사 시작</button>
+        </div>
+        <div class="form-note">시연용 사이트로 해 보기: <a href="#" id="sDemo">가온시청(가상)</a> <span class="muted">· 실제 기관과 관계없는 시험 페이지입니다</span></div>
+      </div>
+      <div id="sOut"></div>
+    </section>
+
+    <!-- ============ 기록 ============ -->
+    <section class="view" id="v-history">
+      <header class="page-h row">
+        <div>
+          <div class="eyebrow">관리</div>
+          <h1>분석 기록</h1>
+          <p>이번 접속에서 검사한 항목입니다. 내보내기로 보고서나 다른 시스템에 옮길 수 있습니다. 새로 고치면 지워집니다.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn ghost" id="hCsv" type="button"><span data-icon="download"></span>CSV</button>
+          <button class="btn ghost" id="hJson" type="button"><span data-icon="download"></span>JSON</button>
+        </div>
+      </header>
+      <div class="panel"><div id="hTable"></div></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 상세 보기 -->
+<div id="drawer" class="drawer hidden">
+  <div class="drawer-bg" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true">
+    <header class="drawer-h"><div id="dTitle"></div><div class="drawer-tools"><button class="btn ghost sm" id="dJson" type="button"><span data-icon="download"></span>JSON</button><button class="icon-btn" data-close type="button" aria-label="닫기"><span data-icon="x"></span></button></div></header>
+    <div class="drawer-body" id="dBody"></div>
+  </aside>
+</div>
+<div id="zoom" class="zoom hidden"><img alt=""></div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

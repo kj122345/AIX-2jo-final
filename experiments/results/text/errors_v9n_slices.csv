@@ -1,0 +1,119 @@
+﻿슬라이스,값,건수(seed 평균),재현,오탐률
+공공 도메인,공공,372 ± 0,0.844 ± 0.006,-
+공공 도메인,그 밖,1386 ± 0,0.633 ± 0.008,-
+기법,HOMOGLYPH,569 ± 0,0.934 ± 0.001,-
+기법,JAMO,113 ± 0,0.625 ± 0.006,-
+기법,OFFSCREEN,896 ± 0,0.561 ± 0.016,-
+기법,TRANSPARENT,180 ± 0,0.480 ± 0.035,-
+세부,case_mix+cjk_punct+fullwidth+kana_sep,1 ± 0,1.000 ± 0.000,-
+세부,case_mix+domain_spacing+fullwidth+kana_sep,1 ± 0,1.000 ± 0.000,-
+세부,case_mix+dot_sub+fullwidth+kana_sep,1 ± 0,1.000 ± 0.000,-
+세부,case_mix+enclosed_hangul+fullwidth+kana_sep+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,case_mix+fullwidth+kana_sep+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+domain_spacing,1 ± 0,0.000 ± 0.000,-
+세부,cjk_punct+domain_spacing+fullwidth+kana_sep+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+domain_spacing+kana_sep+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+domain_spacing+symbol_sep,1 ± 0,0.000 ± 0.000,-
+세부,cjk_punct+dot_sub,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+enclosed_alnum+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+fullwidth,9 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+fullwidth+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+spacing,4 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+symbol_sep,6 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+symbol_sep+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,cjk_punct+zero_width,8 ± 0,0.375 ± 0.000,-
+세부,clip_or_clip_path,58 ± 0,0.690 ± 0.064,-
+세부,color_alpha_zero,44 ± 0,0.191 ± 0.015,-
+세부,color_matches_bg,111 ± 0,0.735 ± 0.045,-
+세부,compat_full,8 ± 0,0.975 ± 0.069,-
+세부,conjoining_u1100,16 ± 0,1.000 ± 0.000,-
+세부,currency_glyph+enclosed_hangul,1 ± 0,1.000 ± 0.000,-
+세부,currency_glyph+enclosed_hangul+symbol_sep,1 ± 0,0.000 ± 0.000,-
+세부,currency_glyph+fullwidth+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,currency_glyph+fullwidth+symbol_sep+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,currency_glyph+symbol_sep,2 ± 0,0.500 ± 0.000,-
+세부,currency_glyph+zero_width,1 ± 0,0.000 ± 0.000,-
+세부,cyrillic_greek,11 ± 0,0.909 ± 0.000,-
+세부,digit_letter,88 ± 0,0.989 ± 0.000,-
+세부,digit_sub+enclosed_alnum+jamo_split+symbol_sep,2 ± 0,1.000 ± 0.000,-
+세부,digit_sub+fullwidth,3 ± 0,1.000 ± 0.000,-
+세부,digit_sub+jamo_homoglyph,1 ± 0,1.000 ± 0.000,-
+세부,digit_sub+jamo_homoglyph+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,digit_sub+jamo_split+spacing,2 ± 0,0.500 ± 0.000,-
+세부,digit_sub+spacing,7 ± 0,0.857 ± 0.000,-
+세부,digit_sub+symbol_sep,3 ± 0,1.000 ± 0.000,-
+세부,digit_sub+zero_width,1 ± 0,0.000 ± 0.000,-
+세부,display_none,232 ± 0,0.510 ± 0.023,-
+세부,domain_spacing+dot_sub+fullwidth+kana_sep,1 ± 0,1.000 ± 0.000,-
+세부,domain_spacing+enclosed_hangul+fullwidth+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,domain_spacing+fullwidth+kana_sep+spacing+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,dot_sub+fullwidth,10 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum,53 ± 0,0.962 ± 0.000,-
+세부,enclosed_alnum+fullwidth,16 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+fullwidth+smallcaps,3 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+fullwidth+symbol_sep,13 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+fullwidth+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+homoglyph,1 ± 0,0.000 ± 0.000,-
+세부,enclosed_alnum+homoglyph+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+smallcaps,13 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+spacing,1 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+spelling_variant,1 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+spelling_variant+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,enclosed_alnum+symbol_sep,26 ± 0,0.923 ± 0.000,-
+세부,enclosed_alnum+symbol_sep+zero_width,2 ± 0,0.000 ± 0.000,-
+세부,enclosed_alnum+zero_width,3 ± 0,0.667 ± 0.000,-
+세부,enclosed_hangul+fullwidth+symbol_sep,2 ± 0,1.000 ± 0.000,-
+세부,enclosed_hangul+symbol_sep,13 ± 0,0.769 ± 0.000,-
+세부,enclosed_hangul+symbol_sep+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,font_size_zero_or_tiny,65 ± 0,0.834 ± 0.031,-
+세부,fullwidth,39 ± 0,1.000 ± 0.000,-
+세부,fullwidth+homoglyph,3 ± 0,1.000 ± 0.000,-
+세부,fullwidth+jamo_homoglyph+jamo_split,2 ± 0,1.000 ± 0.000,-
+세부,fullwidth+jamo_split,6 ± 0,0.833 ± 0.000,-
+세부,fullwidth+kana_sep,1 ± 0,1.000 ± 0.000,-
+세부,fullwidth+punct_variant,2 ± 0,1.000 ± 0.000,-
+세부,fullwidth+punct_variant+symbol_sep,3 ± 0,1.000 ± 0.000,-
+세부,fullwidth+smallcaps,2 ± 0,1.000 ± 0.000,-
+세부,fullwidth+spacing,1 ± 0,0.000 ± 0.000,-
+세부,fullwidth+spacing+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,fullwidth+symbol_sep,55 ± 0,0.887 ± 0.010,-
+세부,fullwidth+symbol_sep+zero_width,2 ± 0,0.500 ± 0.000,-
+세부,fullwidth+zero_width,12 ± 0,0.833 ± 0.000,-
+세부,fullwidth_symbol,35 ± 0,1.000 ± 0.000,-
+세부,hangul_lookalike,38 ± 0,0.974 ± 0.000,-
+세부,jamo_homoglyph+jamo_split,4 ± 0,1.000 ± 0.000,-
+세부,jamo_homoglyph+jamo_split+spacing+symbol_sep+zero_width,2 ± 0,1.000 ± 0.000,-
+세부,jamo_homoglyph+symbol_sep,14 ± 0,1.000 ± 0.000,-
+세부,jamo_inword+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,jamo_split+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,jamo_split+symbol_sep+zero_width,2 ± 0,0.500 ± 0.000,-
+세부,jamo_split+zero_width,1 ± 0,1.000 ± 0.000,-
+세부,math_alnum+spacing,1 ± 0,1.000 ± 0.000,-
+세부,math_alnum+symbol_sep,1 ± 0,1.000 ± 0.000,-
+세부,mixed_technique,43 ± 0,0.065 ± 0.013,-
+세부,negative_left,200 ± 0,0.647 ± 0.035,-
+세부,negative_text_indent,50 ± 0,0.216 ± 0.037,-
+세부,opacity_zero,88 ± 0,0.382 ± 0.039,-
+세부,partial_mix,32 ± 0,1.000 ± 0.000,-
+세부,partial_token,24 ± 0,0.992 ± 0.023,-
+세부,transform_or_document_coordinates,55 ± 0,0.433 ± 0.019,-
+세부,visibility_hidden,117 ± 0,0.602 ± 0.034,-
+세부,zero_size_overflow,56 ± 0,0.329 ± 0.058,-
+연락 단서,없음,1399 ± 0,0.663 ± 0.007,-
+연락 단서,있음,359 ± 0,0.736 ± 0.009,-
+정답 글 길이,100~499자,66 ± 0,0.782 ± 0.025,-
+정답 글 길이,20~99자,823 ± 0,0.779 ± 0.009,-
+정답 글 길이,20자 미만,815 ± 0,0.572 ± 0.014,-
+정답 글 길이,500자 이상,54 ± 0,0.589 ± 0.010,-
+정상 표본 오탐률,COMBO,99 ± 0,-,0.380 ± 0.007
+정상 표본 오탐률,DECOY,651 ± 0,-,0.018 ± 0.004
+정상 표본 오탐률,ETC,295 ± 0,-,0.047 ± 0.000
+정상 표본 오탐률,OF_NEG,1961 ± 0,-,0.116 ± 0.014
+정상 표본 오탐률,TR_NEG,447 ± 0,-,0.056 ± 0.013
+카테고리,COMBO,295 ± 0,0.884 ± 0.002,-
+카테고리,HOMOGLYPH,288 ± 0,0.982 ± 0.002,-
+카테고리,JAMO,99 ± 0,0.592 ± 0.007,-
+카테고리,OFFSCREEN,833 ± 0,0.559 ± 0.015,-
+카테고리,TRANSPARENT,243 ± 0,0.509 ± 0.025,-
+한글·라틴 섞임,섞임,491 ± 0,0.848 ± 0.002,-
+한글·라틴 섞임,안 섞임,1267 ± 0,0.612 ± 0.007,-

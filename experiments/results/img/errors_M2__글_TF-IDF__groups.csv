@@ -1,0 +1,16 @@
+﻿출처 그룹,이미지 수,불법 수,재현(seed 평균),첫 불법 이미지의 세부 종류,사이트 종류
+g00027,198,32,0.613,fake_doc,community
+g00000,29,24,0.667,gambling,other
+g00124,23,6,0.667,gambling,community
+g00048,12,11,0.836,gambling,other
+g00130,17,10,0.900,gambling,other
+g00172,12,8,0.925,adult,community
+g00198,16,8,0.925,illegal_loan,community
+g00007,875,247,0.957,gambling,other
+g00096,14,13,0.969,gambling,community
+g00151,18,14,0.986,gambling,other
+g00093,14,13,1.000,gambling,community
+g00104,51,48,1.000,illegal_loan,community
+g00202,8,5,1.000,adult,community
+g00224,8,6,1.000,gambling,other
+g00227,12,5,1.000,other,community

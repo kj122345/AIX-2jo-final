@@ -1,0 +1,20 @@
+**/data/raw/
+__pycache__/
+*.pyc
+.env
+# 탐지 도구 실행 산출물
+B_detector/out/
+A_crawler/out*/
+A_crawler/result*.json
+A_crawler/run_log.json
+A_crawler/trace.log
+A_crawler/page_features.jsonl
+# 10-21 최종판(v9n): API 키·빌드 산출물·검사 결과
+api_key.txt
+package/.venv/
+package/build/
+package/dist/
+model2/scans/
+
+# 이미지 모델 실행 결과(이미지 ID·점수 포함)
+image_models/runs*/
